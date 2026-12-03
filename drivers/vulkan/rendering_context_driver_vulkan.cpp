@@ -460,6 +460,12 @@ Error RenderingContextDriverVulkan::_initialize_instance_extensions() {
 		_register_requested_instance_extension(VK_EXT_DEBUG_UTILS_EXTENSION_NAME, false);
 	}
 
+	PackedStringArray extra_instance_extensions = GLOBAL_GET("rendering/rendering_device/vulkan/extra_instance_extensions");
+	for (String &name : extra_instance_extensions) {
+		CharString extension_name = name.utf8();
+		_register_requested_instance_extension(extension_name, false);
+	}
+
 	// Load instance extensions that are available.
 	uint32_t instance_extension_count = 0;
 	VkResult err = vkEnumerateInstanceExtensionProperties(nullptr, &instance_extension_count, nullptr);

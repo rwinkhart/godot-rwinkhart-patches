@@ -602,6 +602,12 @@ Error RenderingDeviceDriverVulkan::_initialize_device_extensions() {
 #endif
 	_register_requested_device_extension(VK_EXT_DEVICE_FAULT_EXTENSION_NAME, false);
 
+	PackedStringArray extra_device_extensions = GLOBAL_GET("rendering/rendering_device/vulkan/extra_device_extensions");
+	for (String &name : extra_device_extensions) {
+		CharString extension_name = name.utf8();
+		_register_requested_device_extension(extension_name, false);
+	}
+
 	{
 		// Debug marker extensions.
 		// Should be last element in the array.
